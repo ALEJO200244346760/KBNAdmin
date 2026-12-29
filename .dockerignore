@@ -1,5 +1,0 @@
-kbn-front
-**/node_modules
-**/target
-**/.idea
-.git

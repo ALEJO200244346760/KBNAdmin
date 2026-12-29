@@ -3,10 +3,10 @@
 
 FROM eclipse-temurin:21-jdk AS build
 WORKDIR /app
-COPY kbn-backend/.mvn .mvn
-COPY kbn-backend/mvnw kbn-backend/pom.xml ./
+COPY .mvn .mvn
+COPY mvnw pom.xml ./
 RUN chmod +x mvnw && ./mvnw -q dependency:go-offline
-COPY kbn-backend/src src
+COPY src src
 RUN ./mvnw -q package -DskipTests
 
 FROM eclipse-temurin:21-jre
